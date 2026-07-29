@@ -22,6 +22,7 @@ bash <(curl -s -L https://raw.githubusercontent.com/HsMirage/ScriptHub/main/AI/a
 bash ai-tools-manager.sh list                # 列出所有服务及状态
 bash ai-tools-manager.sh status axonhub      # 查看单个服务状态
 bash ai-tools-manager.sh info sub2api        # 查看访问地址、初始密码
+bash ai-tools-manager.sh info litellm        # 查看访问地址、管理员账号和密码
 bash ai-tools-manager.sh -y install axonhub  # 自动确认所有提示并安装
 bash ai-tools-manager.sh restart all         # 重启全部已安装服务
 bash ai-tools-manager.sh backup all          # 备份全部已安装服务
@@ -61,7 +62,7 @@ bash ai-tools-manager.sh logs newapi 200     # 查看最近 200 行日志
 - AxonHub 请求明细可能非常大，不建议在磁盘空间不足时做完整数据库备份。
 - AxonHub 安装、更新、启动或重启成功后，会自动启用请求日志和用量日志清理，默认保留 30 天、每天北京时间 10:00 执行；可通过 `AXONHUB_RETENTION_DAYS` 设置其他正整数天数。
 - Sub2API 使用独立 PostgreSQL 和 Redis，安装时会自动选择空闲端口并生成管理员及数据库安全凭据。
-- LiteLLM 默认接入共享 PostgreSQL，不会额外创建独立 PostgreSQL 容器。
+- LiteLLM 默认接入共享 PostgreSQL，不会额外创建独立 PostgreSQL 容器；安装时会生成随机管理员密码，并在安装成功后显示，也可通过 `info litellm` 重新查看。
 - MetaPI 没有公开镜像，安装时需要提供自建镜像地址（或预设 `METAPI_IMAGE`）。
 - 备份默认只保留最近 5 份，可通过 `BACKUP_KEEP` 调整；备份目录和归档均为 `700/600`，仅 `root` 可读。
 - 卸载共享 PostgreSQL 并选择删除数据目录时，会一并销毁 NewAPI、AxonHub、LiteLLM 等服务的数据库，脚本会先列出受影响的服务。

@@ -2770,12 +2770,20 @@ print_service_access() {
       [ -n "$initial_password" ] && echo "  首次登录密码: $initial_password"
       ;;
     litellm)
-      local master_key
+      local master_key ui_username ui_password
       master_key=$(env_value "$dir/.env" "LITELLM_MASTER_KEY")
+      ui_username=$(env_value "$dir/.env" "UI_USERNAME")
+      ui_password=$(env_value "$dir/.env" "UI_PASSWORD")
       print_access_info "4000" "$lan_ip" "$public_ip" "litellm" "litellm_default"
       echo "  配置文件: $dir/config.yaml"
       echo "  环境文件: $dir/.env"
-      [ -n "$master_key" ] && echo "  Master Key: $master_key"
+      echo "  管理员账号: ${ui_username:-admin}"
+      if [ -n "$ui_password" ] && [ "$ui_password" = "$master_key" ]; then
+        echo "  管理员密码 / Master Key: $ui_password"
+      else
+        [ -n "$ui_password" ] && echo "  管理员密码: $ui_password"
+        [ -n "$master_key" ] && echo "  Master Key: $master_key"
+      fi
       ;;
     *)
       local port
